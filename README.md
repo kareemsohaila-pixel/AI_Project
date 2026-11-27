@@ -1,33 +1,22 @@
-# 🧩 AI_Project — AI Maze Solver
+# AI Maze Solver 🧩
 
-مشروع ذكاء اصطناعي بلغة Python لحل المتاهات (`Grid`) من نقطة البداية (`S`) للهدف (`G`) مع تجنب العوائق والحوائط، وعرض حركة الخلايا اللي اتزارت والمسار النهائي في واجهة رسومية (`Tkinter GUI`) مع حساب أهم مقاييس البحث.
+A grid-based pathfinding project in Python built to test and compare classical and heuristic search algorithms from a start cell (`S`) to a goal cell (`G`), complete with an interactive Tkinter visualizer and run metrics.
 
-## 🔍 خوارزميات البحث الموجودة في المشروع
+## Algorithms
 
-* **BFS (`bfs.py` — `bfs_search`):** بحث بالعرض خطوة بمستوى باستخدام طابور (`Queue`).
-* **DFS (`dfs.py` — `dfs_search`):** بحث بالعمق في المسارات أولاً باستخدام مكدس (`Stack`).
-* **UCS (`ucs.py` — `ucs_search`):** يختار المسار الأقل تكلفة تراكمية أولاً باستخدام طابور أولوية (`Priority Queue`).
-* **IDDFS (`iddfs.py` — `iddfs_search`):** بحث بالعمق المتكرر بزيادة حد العمق تدريجياً.
-* **Greedy (`greedy.py` — `greedy_best_first_search`):** يختار الأقرب للهدف حسب دالة تقديرية `Manhattan Distance` ($h(n)$).
-* **A\* (`astar.py` — `astar_search`):** يجمع بين التكلفة الفعلية والـ heuristic باستخدام $f(n) = g(n) + h(n)$.
+- **BFS** (`bfs.py`) — Level-by-level traversal with a FIFO queue.
+- **DFS** (`dfs.py`) — Deep branch exploration with a LIFO stack.
+- **UCS** (`ucs.py`) — Lowest cumulative path cost first via priority queue.
+- **IDDFS** (`iddfs.py`) — Iterative depth-limited DFS across increasing depth bounds.
+- **Greedy** (`greedy.py`) — Best-first search guided by Manhattan distance $h(n)$.
+- **A\*** (`astar.py`) — Heuristic search combining path cost and Manhattan distance via $f(n) = g(n) + h(n)$.
 
-كل دالة بترجع `(path, visited_order, stats)` بحيث `stats` بيضم تفاصيل زي `found`، `start`، `goal`، `path_steps`، `visited_count`، `pushed_count`، `total_cost`، و`time_ms`.
+## Project Structure
 
-## 📁 ملفات المشروع
+- `bfs.py`, `dfs.py`, `ucs.py`, `iddfs.py`, `greedy.py`, `astar.py` — Search implementations.
+- `gui.py` — Grid visualization and step/path animation.
+- `main.py` — Entry point wiring the maze setup, algorithms, and GUI.
 
-* `bfs.py`
-* `dfs.py`
-* `ucs.py`
-* `iddfs.py`
-* `greedy.py`
-* `astar.py`
-* `gui.py`
-* `main.py`
-* `README.md`
+## Team
 
-## 🚀 طريقة التشغيل
-
-تأكدي إن كل الملفات في نفس الفولدر (`AI_Project`) وبعدين شغّلي:
-
-```bash
-python main.py
+Sohaila Kareem, Ruqaya, Amal, Ruqaya Ahmed, Reem Mostafa, and Shahd Gamal[cite: 5].
